@@ -1,481 +1,193 @@
-// ========================================
-// SMOOTH SCROLL & NAVIGATION
-// ========================================
-const hamburger = document.getElementById('hamburger');
-const navMenu = document.getElementById('navMenu');
-const navLinks = document.querySelectorAll('.nav-link');
-const navbar = document.querySelector('.navbar');
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Toggle hamburger menu
-hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
-});
+  // ---- Navigation: sliding pill, active section, mobile menu
+  const nav = $('.nav'), links = $('#links'), pill = $('.pill'), burger = $('#burger');
+  const anchors = $$('a', links);
+  let active = anchors[0];
+  const movePill = () => {
+    if (!active) return;
+    pill.style.width = active.offsetWidth + 'px';
+    pill.style.transform = `translateX(${active.offsetLeft}px)`;
+  };
+  const setActive = (a) => {
+    active = a;
+    anchors.forEach(l => l.classList.toggle('on', l === a));
+    movePill();
+  };
+  const sectionObs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) setActive(anchors.find(a => a.hash === '#' + e.target.id));
+  }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('main section[id]').forEach(s => sectionObs.observe(s));
+  setActive(anchors[0]);
+  addEventListener('resize', movePill);
+  document.fonts?.ready.then(movePill);
 
-// Close menu on link click
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+  const toggleMenu = (open) => {
+    links.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  };
+  burger.addEventListener('click', () => toggleMenu(!links.classList.contains('open')));
+  anchors.forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('click', e => { if (!e.target.closest('.nav')) toggleMenu(false); });
+
+  // ---- Scroll: nav shadow and the spreading 3D layers
+  const rig = $('#rig');
+  let sy = 0, tick = false;
+  addEventListener('scroll', () => {
+    sy = scrollY;
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(() => {
+      nav.classList.toggle('up', sy > 20);
+      rig.style.setProperty('--sp', Math.min(sy / (innerHeight * .8), 1).toFixed(3));
+      tick = false;
     });
-});
+  }, { passive: true });
 
-// Close menu on outside click
-document.addEventListener('click', (e) => {
-    if (!e.target.closest('.navbar')) {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
-    }
-});
-
-// Smooth scroll for all internal links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href !== '#') {
-            e.preventDefault();
-            const target = document.querySelector(href);
-            if (target) {
-                const offset = navbar ? navbar.offsetHeight + 16 : 80;
-                const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        }
+  // ---- Hero rig follows the pointer with easing
+  if (fine && !calm) {
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    addEventListener('pointermove', e => {
+      tx = e.clientX / innerWidth * 2 - 1;
+      ty = e.clientY / innerHeight * 2 - 1;
     });
-});
-
-// Hero typewriter animation
-const heroTypewriter = document.querySelector('.typewriter');
-const typewriterPhrases = ['digital products.', 'interactive experiences.', 'scalable platforms.'];
-let typewriterIndex = 0;
-let typewriterChar = 0;
-
-const runTypewriter = () => {
-    if (!heroTypewriter) return;
-
-    const currentPhrase = typewriterPhrases[typewriterIndex];
-    heroTypewriter.textContent = currentPhrase.slice(0, typewriterChar);
-
-    if (typewriterChar < currentPhrase.length) {
-        typewriterChar += 1;
-        setTimeout(runTypewriter, 90);
-    } else {
-        setTimeout(() => {
-            typewriterChar = 0;
-            typewriterIndex = (typewriterIndex + 1) % typewriterPhrases.length;
-            runTypewriter();
-        }, 1800);
-    }
-};
-
-runTypewriter();
-
-// ========================================
-// SCROLL ANIMATIONS & REVEAL ON SCROLL
-// ========================================
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('active');
-        }
-    });
-}, observerOptions);
-
-// Add reveal class to sections
-document.querySelectorAll('.about, .technologies, .projects, .people, .contact').forEach(section => {
-    section.classList.add('reveal');
-    revealObserver.observe(section);
-});
-
-// Navbar link highlight on scroll
-const sectionLinks = document.querySelectorAll('section[id]');
-const navObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
-            navLinks.forEach(link => link.classList.remove('active'));
-            if (activeLink) {
-                activeLink.classList.add('active');
-            }
-        }
-    });
-}, {
-    threshold: 0.35,
-    rootMargin: '-45% 0px -45% 0px'
-});
-sectionLinks.forEach(section => navObserver.observe(section));
-
-// ========================================
-// MOUSE FOLLOW GLOW EFFECT
-// ========================================
-const glowCursor = document.querySelector('.glow-cursor');
-let mouseX = 0;
-let mouseY = 0;
-
-document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    glowCursor.style.left = mouseX - 100 + 'px';
-    glowCursor.style.top = mouseY - 100 + 'px';
-    glowCursor.style.display = 'block';
-});
-
-document.addEventListener('mouseleave', () => {
-    glowCursor.style.display = 'none';
-});
-
-// ========================================
-// NAVBAR SCROLL EFFECT
-// ========================================
-let lastScrollTop = 0;
-
-window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    
-    if (scrollTop > 50) {
-        navbar.style.background = 'rgba(10, 14, 39, 0.95)';
-        navbar.style.boxShadow = '0 0 30px rgba(14, 165, 233, 0.1)';
-    } else {
-        navbar.style.background = 'rgba(10, 14, 39, 0.7)';
-        navbar.style.boxShadow = 'none';
-    }
-    
-    lastScrollTop = scrollTop;
-});
-
-// ========================================
-// BUTTON INTERACTIONS
-// ========================================
-const buttons = document.querySelectorAll('.btn');
-
-buttons.forEach(button => {
-    button.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-4px)';
-    });
-    
-    button.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0)';
-    });
-});
-
-// ========================================
-// CONTACT FORM HANDLING
-// ========================================
-const contactForm = document.getElementById('contactForm');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Get form values
-        const name = contactForm.querySelector('input[type="text"]').value;
-        const email = contactForm.querySelector('input[type="email"]').value;
-        const message = contactForm.querySelector('textarea').value;
-        
-        // Simple validation
-        if (name && email && message) {
-            // Show success message
-            const submitBtn = contactForm.querySelector('.btn');
-            const originalText = submitBtn.innerHTML;
-            
-            submitBtn.textContent = '✓ Message Sent!';
-            submitBtn.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-            submitBtn.style.boxShadow = '0 0 30px rgba(16, 185, 129, 0.4)';
-            
-            // Reset form
-            contactForm.reset();
-            
-            // Restore button after 3 seconds
-            setTimeout(() => {
-                submitBtn.innerHTML = originalText;
-                submitBtn.style.background = '';
-                submitBtn.style.boxShadow = '';
-            }, 3000);
-        }
-    });
-}
-
-// ========================================
-// MODAL POPUP FUNCTIONALITY
-// ========================================
-const readMoreBtn = document.getElementById('readMoreBtn');
-const aboutModal = document.getElementById('aboutModal');
-const modalCloseBtn = document.getElementById('modalCloseBtn');
-
-const toggleModal = (open) => {
-    if (open) {
-        aboutModal.classList.add('is-open');
-        aboutModal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-    } else {
-        aboutModal.classList.remove('is-open');
-        aboutModal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-    }
-};
-
-if (readMoreBtn) {
-    readMoreBtn.addEventListener('click', () => toggleModal(true));
-}
-
-if (modalCloseBtn) {
-    modalCloseBtn.addEventListener('click', () => toggleModal(false));
-}
-
-aboutModal.addEventListener('click', (event) => {
-    if (event.target === aboutModal) {
-        toggleModal(false);
-    }
-});
-
-document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && aboutModal.classList.contains('is-open')) {
-        toggleModal(false);
-    }
-});
-
-// ========================================
-// CARD TILT EFFECT
-// ========================================
-const projectCards = document.querySelectorAll('.project-card');
-
-projectCards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        
-        const rotateX = (y - centerY) / 10;
-        const rotateY = (centerX - x) / 10;
-        
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-    });
-    
-    card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
-    });
-});
-
-// ========================================
-// SCROLL INDICATOR
-// ========================================
-const scrollIndicator = document.querySelector('.scroll-indicator');
-
-window.addEventListener('scroll', () => {
-    if (window.pageYOffset > 100) {
-        scrollIndicator.style.opacity = '0';
-        scrollIndicator.style.pointerEvents = 'none';
-        scrollIndicator.style.transition = 'opacity 0.3s ease';
-    } else {
-        scrollIndicator.style.opacity = '1';
-        scrollIndicator.style.pointerEvents = 'auto';
-    }
-});
-
-// ========================================
-// TECH CARD GLOW ON HOVER
-// ========================================
-const techCards = document.querySelectorAll('.tech-card');
-
-techCards.forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        const icon = this.querySelector('.tech-icon');
-        icon.style.filter = 'drop-shadow(0 0 30px rgba(14, 165, 233, 0.6))';
-    });
-    
-    card.addEventListener('mouseleave', function() {
-        const icon = this.querySelector('.tech-icon');
-        icon.style.filter = 'drop-shadow(0 0 20px rgba(14, 165, 233, 0.4))';
-    });
-});
-
-// ========================================
-// STAT CARDS COUNTER ANIMATION
-// ========================================
-const statCards = document.querySelectorAll('.stat-card');
-let countersRun = false;
-
-const runCounters = () => {
-    statCards.forEach(card => {
-        const numberElement = card.querySelector('.stat-number');
-        const text = numberElement.textContent;
-        
-        // Skip animation for non-numeric values
-        if (text === '∞' || !text.match(/^\d+/)) {
-            return;
-        }
-        
-        const target = parseInt(text);
-        const increment = Math.ceil(target / 20);
-        let current = 0;
-        
-        const counter = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-                numberElement.textContent = text;
-                clearInterval(counter);
-            } else {
-                numberElement.textContent = current + '+';
-            }
-        }, 30);
-    });
-};
-
-// Run counters when stat cards are visible
-window.addEventListener('scroll', () => {
-    if (!countersRun) {
-        const rect = statCards[0]?.getBoundingClientRect();
-        if (rect && rect.top < window.innerHeight) {
-            runCounters();
-            countersRun = true;
-        }
-    }
-});
-
-// ========================================
-// FLOATING PARTICLES BACKGROUND (Optional Enhancement)
-// ========================================
-function createFloatingParticles() {
-    const particleCount = 20;
-    const container = document.querySelector('body');
-    
-    for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.style.position = 'fixed';
-        particle.style.width = Math.random() * 3 + 1 + 'px';
-        particle.style.height = particle.style.width;
-        particle.style.background = `rgba(14, 165, 233, ${Math.random() * 0.3})`;
-        particle.style.borderRadius = '50%';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.top = Math.random() * 100 + '%';
-        particle.style.pointerEvents = 'none';
-        particle.style.zIndex = '1';
-        
-        // Random animation duration
-        const duration = Math.random() * 20 + 10;
-        particle.style.animation = `float ${duration}s infinite ease-in-out`;
-        
-        container.appendChild(particle);
-    }
-}
-
-createFloatingParticles();
-
-// ========================================
-// LIGHT MODE / DARK MODE TOGGLE (Optional)
-// ========================================
-function initThemeToggle() {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    
-    if (prefersDark.matches) {
-        document.body.classList.add('dark-mode');
-    } else {
-        document.body.classList.add('light-mode');
-    }
-    
-    prefersDark.addEventListener('change', (e) => {
-        if (e.matches) {
-            document.body.classList.remove('light-mode');
-            document.body.classList.add('dark-mode');
-        } else {
-            document.body.classList.remove('dark-mode');
-            document.body.classList.add('light-mode');
-        }
-    });
-}
-
-// ========================================
-// PERFORMANCE OPTIMIZATION
-// ========================================
-
-// Debounce function for scroll events
-function debounce(func, wait) {
-    let timeout;
-    return function executedFunction(...args) {
-        const later = () => {
-            clearTimeout(timeout);
-            func(...args);
-        };
-        clearTimeout(timeout);
-        timeout = setTimeout(later, wait);
+    const loop = () => {
+      cx += (tx - cx) * .06;
+      cy += (ty - cy) * .06;
+      rig.style.setProperty('--px', cx.toFixed(4));
+      rig.style.setProperty('--py', cy.toFixed(4));
+      requestAnimationFrame(loop);
     };
-}
+    loop();
+  }
 
-// Lazy load images (future enhancement)
-if ('IntersectionObserver' in window) {
-    const images = document.querySelectorAll('img[data-src]');
-    const imageObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                img.src = img.dataset.src;
-                imageObserver.unobserve(img);
-            }
-        });
+  // ---- Rotating words
+  const words = $$('#rot b');
+  words[0].classList.add('in');
+  if (!calm) {
+    let w = 0;
+    setInterval(() => {
+      const prev = words[w];
+      w = (w + 1) % words.length;
+      const next = words[w];
+      prev.classList.replace('in', 'out');
+      next.classList.remove('out');
+      void next.offsetWidth;
+      next.classList.add('in');
+      setTimeout(() => prev.classList.remove('out'), 800);
+    }, 2600);
+  }
+
+  // ---- Reveal on scroll, with staggered groups and counters
+  $$('[data-stagger]').forEach(g => $$('[data-reveal]', g).forEach((el, i) => el.style.setProperty('--d', i * .12 + 's')));
+  $$('.chips').forEach(c => $$('span', c).forEach((el, i) => el.style.transitionDelay = ''));
+  const count = el => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || '', t0 = performance.now();
+    const step = t => {
+      const p = Math.min((t - t0) / 1400, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + (p === 1 ? suf : '');
+      if (p < 1) requestAnimationFrame(step);
+    };
+    calm ? el.textContent = end + suf : requestAnimationFrame(step);
+  };
+  const revealObs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const n = $('[data-count]', e.target);
+    if (n) count(n);
+    revealObs.unobserve(e.target);
+  }), { threshold: .15, rootMargin: '0px 0px -60px 0px' });
+  $$('[data-reveal]').forEach(el => revealObs.observe(el));
+
+  // ---- 3D tilt for cards
+  if (fine && !calm) {
+    $$('[data-tilt]').forEach(c => {
+      c.addEventListener('pointermove', e => {
+        const r = c.getBoundingClientRect();
+        c.classList.add('tilting');
+        c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 10 + 'deg');
+        c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 8 + 'deg');
+      });
+      c.addEventListener('pointerleave', () => {
+        c.classList.remove('tilting');
+        c.style.setProperty('--rx', '0deg');
+        c.style.setProperty('--ry', '0deg');
+      });
     });
-    images.forEach(img => imageObserver.observe(img));
-}
+  }
 
-// ========================================
-// ACCESSIBILITY IMPROVEMENTS
-// ========================================
-
-// Add keyboard navigation support
-document.addEventListener('keydown', (e) => {
-    // Close mobile menu with Escape key
-    if (e.key === 'Escape') {
-        hamburger.classList.remove('active');
-        navMenu.classList.remove('active');
+  // ---- Project slider: buttons, drag, progress
+  const track = $('#track'), fill = $('#barFill');
+  const step = () => ($('.card', track).offsetWidth + 22);
+  $('#next').addEventListener('click', () => track.scrollBy({ left: step() }));
+  $('#prev').addEventListener('click', () => track.scrollBy({ left: -step() }));
+  const progress = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const w = Math.max(track.clientWidth / track.scrollWidth, .15);
+    fill.style.width = w * 100 + '%';
+    fill.style.transform = `translateX(${(max ? track.scrollLeft / max : 0) * (1 / w - 1) * 100}%)`;
+  };
+  track.addEventListener('scroll', progress, { passive: true });
+  addEventListener('resize', progress);
+  progress();
+  let down = false, sx = 0, sl = 0, moved = false;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+  });
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    if (Math.abs(e.clientX - sx) > 5) {
+      moved = true;
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
     }
-    
-    // Add skip to main content functionality
-    if (e.key === '/' && e.ctrlKey) {
-        document.querySelector('.hero').focus();
-    }
-});
+    if (moved) track.scrollLeft = sl - (e.clientX - sx);
+  });
+  addEventListener('pointerup', () => {
+    if (!down) return;
+    down = false;
+    track.style.scrollSnapType = track.style.scrollBehavior = '';
+  });
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') track.scrollBy({ left: step() });
+    if (e.key === 'ArrowLeft') track.scrollBy({ left: -step() });
+  });
 
-// ========================================
-// INITIALIZATION
-// ========================================
+  // ---- Modal with focus handling
+  const modal = $('#modal'), openBtn = $('#openAbout'), closeBtn = $('#closeModal');
+  const setModal = open => {
+    modal.classList.toggle('open', open);
+    modal.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn).focus({ preventScroll: true });
+  };
+  openBtn.addEventListener('click', () => setModal(true));
+  closeBtn.addEventListener('click', () => setModal(false));
+  modal.addEventListener('click', e => { if (e.target === modal) setModal(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { toggleMenu(false); if (modal.classList.contains('open')) setModal(false); }
+    if (e.key === 'Tab' && modal.classList.contains('open')) { e.preventDefault(); closeBtn.focus(); }
+  });
 
-// Initialize all on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
-    console.log('Stavan Labs website loaded successfully!');
-    
-    // Add transition classes to animated elements
-    document.querySelectorAll('.hero-title, .hero-description, .hero-buttons').forEach((el, index) => {
-        el.style.animation = `fadeInUp 0.8s ease-out ${0.1 * (index + 1)}s both`;
-    });
-});
+  // ---- Contact form: opens the visitor's email app with the message filled in
+  const form = $('#form'), note = $('#note');
+  const say = (msg) => { note.textContent = msg; note.classList.add('show'); };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const d = new FormData(form);
+    const body = `${d.get('msg')}\n\nFrom: ${d.get('name')} (${d.get('email')})`;
+    location.href = `mailto:stavanlabs@gmail.com?subject=${encodeURIComponent('Project enquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
+    say('Thanks! Your email app should open with the message ready to send.');
+    form.reset();
+    setTimeout(() => note.classList.remove('show'), 6000);
+  });
 
-// ========================================
-// EXPORT FOR EXTERNAL USE
-// ========================================
-window.stavanlabs = {
-    scrollToSection: (sectionId) => {
-        const section = document.querySelector(sectionId);
-        if (section) {
-            section.scrollIntoView({ behavior: 'smooth' });
-        }
-    },
-    toggleMobileMenu: () => {
-        hamburger.classList.toggle('active');
-        navMenu.classList.toggle('active');
-    }
-};
-
-// Log to console for debugging
-console.log('%cStavan Labs', 'color: #0ea5e9; font-size: 20px; font-weight: bold;');
-console.log('%cBuilding modern web applications.', 'color: #cbd5e1; font-size: 14px;');
+  $('#yr').textContent = new Date().getFullYear();
+})();

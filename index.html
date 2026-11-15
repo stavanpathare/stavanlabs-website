@@ -1,643 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Primary Meta Tags -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stavan Labs | Founded by Stavan Pathare</title>
-
-<meta name="title" content="Stavan Labs | Founded by Stavan Pathare">
-<meta name="description" content="Stavan Labs is an independent software brand building modern web applications. Founded by Stavan Pathare.">
-<meta name="keywords" content="Stavan Labs, Stavan Pathare, Stavan, Full Stack Developer, MERN Stack, JavaScript, React, Node.js, MongoDB, Portfolio">
+<meta name="description" content="Stavan Labs is an independent software studio building modern web applications. Founded by Stavan Pathare.">
+<meta name="keywords" content="Stavan Labs, Stavan Pathare, Full Stack Developer, MERN Stack, JavaScript, React, Node.js, MongoDB">
 <meta name="author" content="Stavan Pathare">
+<meta name="publisher" content="Stavan Labs">
 <meta name="robots" content="index, follow">
-<meta name="language" content="English">
-<meta name="revisit-after" content="7 days">
-<meta name="google-site-verification" content="sq7ZJ5ZCCx6BOBnCcC0c31m7tuIR8Q5b473ggiGPrg0" />
-
-<!-- Theme Color -->
-<meta name="theme-color" content="#0B0B0B">
-
-<!-- Open Graph / Facebook -->
+<meta name="google-site-verification" content="sq7ZJ5ZCCx6BOBnCcC0c31m7tuIR8Q5b473ggiGPrg0">
+<meta name="theme-color" content="#E9EDF0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stavanlabs.is-a.dev/">
 <meta property="og:title" content="Stavan Labs | Founded by Stavan Pathare">
-<meta property="og:description" content="Stavan Labs is an independent software brand building modern web applications. Founded by Stavan Pathare.">
-<meta property="og:image" content="https://stavanlabs.is-a.dev/assets/preview.png">
-
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image">
-<meta property="twitter:url" content="https://stavanlabs.is-a.dev/">
-<meta property="twitter:title" content="Stavan Labs | Founded by Stavan Pathare">
-<meta property="twitter:description" content="Stavan Labs is an independent software brand building modern web applications. Founded by Stavan Pathare.">
-<meta property="twitter:image" content="https://stavanlabs.is-a.dev/assets/preview.png">
-
-<!-- Favicon -->
-<link rel="icon" type="image/png" href="/assets/favicon.png">
-
-<!-- Canonical URL -->
+<meta property="og:description" content="An independent software studio building modern web applications.">
+<meta property="og:image" content="https://stavanlabs.is-a.dev/Assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://stavanlabs.is-a.dev/Assets/banner.png">
+<link rel="icon" type="image/png" href="Assets/favicon.png">
 <link rel="canonical" href="https://stavanlabs.is-a.dev/">
-    <meta name="description" content="Stavan Labs is an independent software brand building modern web applications. Founded by Stavan Pathare.">
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-    <!-- Background Effects -->
-    <div class="background-grid"></div>
-    <div class="glow-cursor"></div>
-    
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container navbar-content">
-            <div class="logo">
-                <img src="Assets/logo.png" alt="Stavan Labs Logo" class="logo-image">
-                <span class="logo-text">Stavan Labs</span>
-            </div>
-            
-            <div class="nav-menu" id="navMenu">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#technologies" class="nav-link">Technologies</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#people" class="nav-link">Team</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </div>
-            
-            <button class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+<header class="nav">
+  <div class="nav-shell">
+    <a class="brand" href="#home"><img src="Assets/logo.png" alt="" width="30" height="30"><span>Stavan Labs</span></a>
+    <nav class="links" id="links" aria-label="Primary">
+      <span class="pill" aria-hidden="true"></span>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#technologies">Tools</a><a href="#projects">Projects</a><a href="#team">Team</a><a href="#contact">Contact</a>
     </nav>
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <div class="hero-left">
-                <div class="hero-badge">
-                    <span class="badge-icon">✨</span>
-                    STAVAN LABS
-                </div>
-                
-                <h1 class="hero-title">
-                    Building modern <span class="gradient-text">web applications.</span>
-                </h1>
-                
-                <p class="hero-tagline">Crafting <span class="typewriter" aria-live="polite"></span></p>
-                
-                <p class="hero-description">
-                    We build practical, user-focused and scalable web applications with clean design and modern technology.
-                </p>
-                
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        <span>Explore Projects</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <span>Contact Me</span>
-                        <i class="fas fa-envelope"></i>
-                    </a>
-                </div>
-                
-                <div class="scroll-indicator">
-                    <div class="mouse"></div>
-                    <p>Scroll to explore</p>
-                </div>
-            </div>
-            
-            <div class="hero-right">
-                <div class="projects-showcase">
-                    <div class="showcase-card">
-                        <div class="card-icon">
-                            <i class="fas fa-book"></i>
-                        </div>
-                        <h4>UniSummarizer</h4>
-                        <p>AI-powered summarizer</p>
-                        <a href="https://unisummarizer.netlify.app/" class="card-arrow"><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                    <div class="showcase-card">
-                        <div class="card-icon">
-                            <i class="fas fa-wallet"></i>
-                        </div>
-                        <h4>SpentNest</h4>
-                        <p>Smart expense tracker</p>
-                        <a href="https://spentnest.vercel.app/" class="card-arrow"><i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
-                
-                <div class="character-section">
-                    <div class="character">
-                        <div class="character-glow"></div>
-                        <div class="character-body">
-                            <div class="character-head"></div>
-                            <div class="character-torso">
-                                <img src="Assets/logo.png" alt="Stavan Labs Logo" class="sl-badge-logo">
-                            </div>
-                            <div class="character-arms"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="floating-icons">
-                        <div class="float-icon"><i class="fas fa-code"></i></div>
-                        <div class="float-icon"><i class="fas fa-database"></i></div>
-                        <div class="float-icon"><i class="fas fa-rocket"></i></div>
-                        <div class="float-icon"><i class="fas fa-terminal"></i></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container about-content">
-            <h2 class="section-title">About Stavan Labs</h2>
-            
-            <div class="about-grid">
-                <div class="about-left">
-                    <div class="about-text">
-                        <h3>Independent Software Brand</h3>
-                        <p>
-                            Stavan Labs is an independent software brand dedicated to creating modern web applications, AI-powered products, and scalable digital solutions that solve real-world problems.
-                        </p>
-                    </div>
-                    
-                    <div class="about-founder">
-                        <div class="founder-avatar">ST</div>
-                        <div class="founder-info">
-                            <h4>Stavan Pathare</h4>
-                            <p>Full Stack Developer & CS Student</p>
-                            <p class="founder-bio">Passionate about building modern digital products with clean code and great user experience.</p>
-                        </div>
-                    </div>
-                    
-                    <button id="readMoreBtn" class="btn btn-secondary" type="button">
-                        <span>Read More</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-                
-                <div class="about-right">
-                    <div class="stats-grid">
-                        <div class="stat-card glass-card">
-                            <div class="stat-number">4+</div>
-                            <div class="stat-label">Projects Built</div>
-                        </div>
-                        <div class="stat-card glass-card">
-                            <div class="stat-number">2+</div>
-                            <div class="stat-label">Years Learning</div>
-                        </div>
-                        <div class="stat-card glass-card">
-                            <div class="stat-number">∞</div>
-                            <div class="stat-label">Solve Real Problems</div>
-                        </div>
-                        <div class="stat-card glass-card">
-                            <div class="stat-number">100%</div>
-                            <div class="stat-label">Passion</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="modal-overlay" id="aboutModal" aria-hidden="true">
-        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
-            <button class="modal-close" id="modalCloseBtn" aria-label="Close modal">
-                <span></span>
-                <span></span>
-            </button>
-            <div class="modal-header">
-                <p class="modal-chip">About Stavan Labs</p>
-                <h3 id="aboutModalTitle">About Stavan Labs</h3>
-            </div>
-            <div class="modal-body">
-                <p>Stavan Labs is an independent software brand founded by Stavan Pathare, a Full Stack Developer and Computer Science student passionate about building modern web applications and digital products. Focused on clean design, scalable architecture, and practical solutions, Stavan Labs creates user-focused platforms ranging from productivity tools to AI-powered applications. With experience in the MERN stack and modern deployment technologies, the mission is to transform innovative ideas into real-world products that are fast, functional, and visually modern.</p>
-            </div>
-        </div>
+<main>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="title"><span class="ln"><span>Web apps that feel</span></span><span class="ln"><span>simple and scale</span></span><span class="ln"><span>when they need to.</span></span></h1>
+      <p class="rot-line" data-reveal>Recently shipped: <span class="rot" id="rot" aria-hidden="true"><b>interview practice</b><b>expense tracking</b><b>study tools</b><b>online stores</b></span><span class="sr">interview practice, expense tracking, study tools and online stores</span></p>
+      <p class="lead" data-reveal>Stavan Labs is an independent software studio founded by Stavan Pathare. We design and build practical, user-focused web applications with clean interfaces and modern tools.</p>
+      <div class="actions" data-reveal>
+        <a href="#projects" class="btn btn-main">See our projects</a>
+        <a href="#contact" class="btn btn-alt">Get in touch</a>
+      </div>
     </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="rig" id="rig">
+        <div class="plate" style="--i:0"><div class="face data"><i>Database</i><u></u><u></u><u></u><u class="hot"></u></div></div>
+        <div class="plate" style="--i:1"><div class="face api"><i>Server</i><em>GET /users</em><em>POST /orders</em><em class="hot">200 OK</em></div></div>
+        <div class="plate" style="--i:2"><div class="face ui"><i>Interface</i><s></s><s></s><span class="hot"></span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- Technologies Section -->
-    <section class="technologies" id="technologies">
-        <div class="container">
-            <h2 class="section-title">Technologies I Use</h2>
-            
-            <div class="tech-grid">
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-html5"></i></div>
-                    <h4>HTML</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-css3-alt"></i></div>
-                    <h4>CSS</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-js"></i></div>
-                    <h4>JavaScript</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-react"></i></div>
-                    <h4>React</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fas fa-wind"></i></div>
-                    <h4>Tailwind CSS</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-node-js"></i></div>
-                    <h4>Node.js</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fas fa-server"></i></div>
-                    <h4>Express.js</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-python"></i></div>
-                    <h4>Python</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fas fa-leaf"></i></div>
-                    <h4>MongoDB</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-git-alt"></i></div>
-                    <h4>Git</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fab fa-github"></i></div>
-                    <h4>GitHub</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fas fa-cloud"></i></div>
-                    <h4>Render</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fas fa-rocket"></i></div>
-                    <h4>Vercel</h4>
-                </div>
-                <div class="tech-card glass-card">
-                    <div class="tech-icon"><i class="fas fa-link"></i></div>
-                    <h4>Netlify</h4>
-                </div>
-            </div>
-        </div>
-    </section>
+<section class="section" id="about">
+  <div class="wrap about">
+    <div data-reveal="left">
+      <h2>A small studio with a practical focus</h2>
+      <p class="lead">We build modern web applications, AI-powered products and scalable digital tools that solve everyday problems.</p>
+      <div class="founder">
+        <div class="avatar">SP</div>
+        <div><h3>Stavan Pathare</h3><p>Full stack developer and computer science student. He cares about clean code and interfaces that are easy to use.</p></div>
+      </div>
+      <button class="btn btn-alt" id="openAbout" type="button">Read our story</button>
+    </div>
+    <ul class="stats" data-stagger>
+      <li data-reveal="right"><b data-count="6">0</b><span>Projects shipped</span></li>
+      <li data-reveal="right"><b data-count="2" data-suffix="+">0</b><span>Years of building</span></li>
+      <li data-reveal="right"><b data-count="3">0</b><span>People on the team</span></li>
+    </ul>
+  </div>
+</section>
 
-    <!-- Projects Section -->
-    <section class="projects" id="projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-microphone"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Nextralis</h3>
-                        <p>AI interview website providing realistic practice interviews with intelligent feedback and analysis.</p>
-                        <div class="tech-tags">
-                            <span>JavaScript</span>
-                            <span>Node.js</span>
-                            <span>OpenAI</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://nextralis.netlify.app/" class="btn-icon" title="Live Demo" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/stavanpathare/Nextralis-Frontend" class="btn-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://drive.google.com/file/d/1UDY9eZLsEJNOjJb6TI2NtCk2rGqRK_t8/view?usp=sharing" class="btn-icon" title="Video Demo" target="_blank"><i class="fas fa-video"></i></a>
-                        </div>
-                    </div>
-                </div>
+<section class="section band" id="technologies">
+  <div class="wrap">
+    <h2 data-reveal>Tools we work with</h2>
+    <div class="stack">
+      <div class="row" data-reveal="left"><h3>Frontend</h3><div class="chips"><span><i class="fab fa-html5"></i>HTML</span><span><i class="fab fa-css3-alt"></i>CSS</span><span><i class="fab fa-js"></i>JavaScript</span><span><i class="fab fa-react"></i>React</span><span><i class="fas fa-wind"></i>Tailwind CSS</span></div></div>
+      <div class="row" data-reveal="right"><h3>Backend</h3><div class="chips"><span><i class="fab fa-node-js"></i>Node.js</span><span><i class="fas fa-server"></i>Express.js</span><span><i class="fab fa-python"></i>Python</span></div></div>
+      <div class="row" data-reveal="left"><h3>Data</h3><div class="chips"><span><i class="fas fa-leaf"></i>MongoDB</span></div></div>
+      <div class="row" data-reveal="right"><h3>Workflow and hosting</h3><div class="chips"><span><i class="fab fa-git-alt"></i>Git</span><span><i class="fab fa-github"></i>GitHub</span><span><i class="fas fa-cloud"></i>Render</span><span><i class="fas fa-rocket"></i>Vercel</span><span><i class="fas fa-link"></i>Netlify</span></div></div>
+    </div>
+  </div>
+</section>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-wallet"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>SpentNest</h3>
-                        <p>Smart expense tracker with real-time analytics, budgeting tools, and financial insights.</p>
-                        <div class="tech-tags">
-                            <span>HTML</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://spentnest.vercel.app/" class="btn-icon" title="Live Demo" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/stavanpathare/spent-nest-frontend" class="btn-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://drive.google.com/file/d/1Wl_BQiLDKbq4COg0o0OxFCHdMwdnKbQ8/view?usp=sharing" class="btn-icon" title="Video Demo" target="_blank"><i class="fas fa-video"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-book"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>UniSummarizer</h3>
-                        <p>AI-powered content summarizer for quick knowledge extraction and learning.</p>
-                        <div class="tech-tags">
-                            <span>HTML</span>
-                            <span>AI/ML</span>
-                            <span>APIs</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://unisummarizer.netlify.app/" class="btn-icon" title="Live Demo" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/stavanpathare/unisummarizer-frontend" class="btn-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="https://drive.google.com/file/d/1q2IZ5RWXx8T1cvUUufrnXygYuDKQt3Bp/view?usp=sharing" class="btn-icon" title="Video Demo" target="_blank"><i class="fas fa-video"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-shopping-cart"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Raja For Mens</h3>
-                        <p>Fashion e-commerce platform for men's clothing with personalized recommendations and seamless shopping experience.</p>
-                        <div class="tech-tags">
-                            <span>HTML</span>
-                            <span>Node.js</span>
-                            <span>MongoDB</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://rajaformens.netlify.app/" class="btn-icon" title="Live Demo" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/stavanpathare/Ecommerce-Frontend" class="btn-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="" class="btn-icon" title="Video Demo" target="_blank"><i class="fas fa-video"></i></a>
-                        </div>
-                    </div>
-                </div>
-               
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-burger"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>FoodIQ</h3>
-                        <p>AI-powered food recommendation website with personalized meal suggestions and nutritional analysis.</p>
-                        <div class="tech-tags">
-                            <span>JavaScript</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://foodiq.netlify.app/" class="btn-icon" title="Live Demo" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/stavanpathare/FoodIQ-Frontend" class="btn-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="" class="btn-icon" title="Video Demo" target="_blank"><i class="fas fa-video"></i></a>
-                        </div>
-                    </div>
-                </div>
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>Featured projects</h2>
+      <div class="ctrl"><button id="prev" aria-label="Previous project"><i class="fas fa-arrow-left"></i></button><button id="next" aria-label="Next project"><i class="fas fa-arrow-right"></i></button></div>
+    </div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Projects">
+    <article class="card" style="--h:222" data-tilt><div class="art"><div class="tile"><i class="fas fa-microphone"></i></div></div><h3>Nextralis</h3><p>An AI interview platform that offers realistic practice sessions with clear, useful feedback.</p><div class="tags"><span>JavaScript</span><span>Node.js</span><span>OpenAI</span></div><div class="lnk"><a href="https://nextralis.netlify.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/stavanpathare/Nextralis-Frontend" target="_blank" rel="noopener">Source</a><a href="https://drive.google.com/file/d/1UDY9eZLsEJNOjJb6TI2NtCk2rGqRK_t8/view?usp=sharing" target="_blank" rel="noopener">Video</a></div></article>
+    <article class="card" style="--h:158" data-tilt><div class="art"><div class="tile"><i class="fas fa-wallet"></i></div></div><h3>SpentNest</h3><p>An expense tracker with real-time analytics, budgets and simple financial insights.</p><div class="tags"><span>HTML</span><span>Node.js</span><span>MongoDB</span></div><div class="lnk"><a href="https://spentnest.vercel.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/stavanpathare/spent-nest-frontend" target="_blank" rel="noopener">Source</a><a href="https://drive.google.com/file/d/1Wl_BQiLDKbq4COg0o0OxFCHdMwdnKbQ8/view?usp=sharing" target="_blank" rel="noopener">Video</a></div></article>
+    <article class="card" style="--h:268" data-tilt><div class="art"><div class="tile"><i class="fas fa-book"></i></div></div><h3>UniSummarizer</h3><p>An AI summarizer that turns long content into quick, easy-to-review notes.</p><div class="tags"><span>HTML</span><span>AI/ML</span><span>APIs</span></div><div class="lnk"><a href="https://unisummarizer.netlify.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/stavanpathare/unisummarizer-frontend" target="_blank" rel="noopener">Source</a><a href="https://drive.google.com/file/d/1q2IZ5RWXx8T1cvUUufrnXygYuDKQt3Bp/view?usp=sharing" target="_blank" rel="noopener">Video</a></div></article>
+    <article class="card" style="--h:28" data-tilt><div class="art"><div class="tile"><i class="fas fa-shopping-cart"></i></div></div><h3>Raja For Mens</h3><p>A men's fashion store with personalized recommendations and a smooth checkout.</p><div class="tags"><span>HTML</span><span>Node.js</span><span>MongoDB</span></div><div class="lnk"><a href="https://rajaformens.netlify.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/stavanpathare/Ecommerce-Frontend" target="_blank" rel="noopener">Source</a></div></article>
+    <article class="card" style="--h:340" data-tilt><div class="art"><div class="tile"><i class="fas fa-burger"></i></div></div><h3>FoodIQ</h3><p>An AI food guide that suggests meals based on your taste and explains their nutrition.</p><div class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></div><div class="lnk"><a href="https://foodiq.netlify.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/stavanpathare/FoodIQ-Frontend" target="_blank" rel="noopener">Source</a></div></article>
+    <article class="card" style="--h:190" data-tilt><div class="art"><div class="tile"><i class="fas fa-search"></i></div></div><h3>CollegeFind</h3><p>A college discovery tool with detailed filters and recommendations that fit you.</p><div class="tags"><span>HTML</span><span>JavaScript</span><span>JSON</span></div><div class="lnk"><a href="https://collegefind.netlify.app/" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/stavanpathare/collegefind" target="_blank" rel="noopener">Source</a></div></article>
+  </div>
+  <div class="wrap"><div class="bar"><i id="barFill"></i></div></div>
+</section>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <div class="image-placeholder">
-                            <i class="fas fa-search"></i>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>CollegeFind</h3>
-                        <p>College discovery platform with advanced filtering and personalized recommendations.</p>
-                        <div class="tech-tags">
-                            <span>HTML</span>
-                            <span>JavaScript</span>
-                            <span>JSON</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://collegefind.netlify.app/" class="btn-icon" title="Live Demo" target="_blank"><i class="fas fa-external-link-alt"></i></a>
-                            <a href="https://github.com/stavanpathare/collegefind" class="btn-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                            <a href="" class="btn-icon" title="Video Demo" target="_blank"><i class="fas fa-video"></i></a>
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-    </section>
+<section class="section band" id="team">
+  <div class="wrap">
+    <h2 data-reveal>The people behind Stavan Labs</h2>
+    <p class="lead" data-reveal>The collaborators we build, test and launch ideas with.</p>
+    <div class="people" data-stagger>
+      <article class="person" data-reveal="tilt" data-tilt>
+        <div class="avatar">SP<img src="Assets/Team/stavan-pathare.jpg" alt="Stavan Rajkamal Pathare" loading="lazy"></div>
+        <h3>Stavan Rajkamal Pathare</h3><p class="role">Founder and full stack developer</p>
+        <p>Builds modern web applications, AI-powered platforms and practical digital products.</p>
+        <div class="lnk"><a href="https://galaxyprofile.netlify.app" target="_blank" rel="noopener">Portfolio</a><a href="https://github.com/stavanpathare" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/stavanpathare" target="_blank" rel="noopener">LinkedIn</a></div>
+      </article>
+      <article class="person" data-reveal="tilt" data-tilt>
+        <div class="avatar">OB<img src="Assets/Team/om-bhore.jpg" alt="Om Hanumant Bhore" loading="lazy"></div>
+        <h3>Om Hanumant Bhore</h3><p class="role">Frontend developer</p>
+        <p>Frontend developer skilled in HTML, CSS and modern JavaScript.</p>
+        <div class="lnk"><a href="https://github.com/OmBore001-commits" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/om-bhore-72977b348" target="_blank" rel="noopener">LinkedIn</a></div>
+      </article>
+      <article class="person" data-reveal="tilt" data-tilt>
+        <div class="avatar">TT</div>
+        <h3>Tejas Sanjay Tanoje</h3><p class="role">UI/UX developer</p>
+        <p>Designs and builds interfaces that feel intuitive and engaging.</p>
+        <div class="lnk"><a href="https://github.com/tejastanoje" target="_blank" rel="noopener">GitHub</a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <!-- People Section -->
-    <section class="people" id="people" aria-labelledby="people-title">
-        <div class="container">
-            <header class="people-header">
-                <span class="section-eyebrow">COLLABORATORS</span>
-                <h2 class="section-title" id="people-title">People Behind Stavan Labs</h2>
-                <p>The people I collaborate with to build, experiment, and bring ideas to life.</p>
-            </header>
+<section class="section" id="contact">
+  <div class="wrap contact">
+    <div data-reveal="left">
+      <h2>Have an idea? Let's talk it through.</h2>
+      <p class="lead">Tell us what you want to build and we'll reply by email.</p>
+      <ul class="reach">
+        <li><a href="mailto:stavanlabs@gmail.com"><i class="fas fa-envelope"></i>stavanlabs@gmail.com</a></li>
+        <li><a href="https://github.com/stavanlabs" target="_blank" rel="noopener"><i class="fab fa-github"></i>github.com/stavanlabs</a></li>
+        <li><a href="https://www.linkedin.com/company/stavan-labs/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>linkedin.com/company/stavan-labs</a></li>
+      </ul>
+    </div>
+    <form id="form" data-reveal="right" novalidate>
+      <label class="f"><input name="name" placeholder=" " required autocomplete="name"><span>Your name</span></label>
+      <label class="f"><input name="email" type="email" placeholder=" " required autocomplete="email"><span>Your email</span></label>
+      <label class="f"><textarea name="msg" rows="4" placeholder=" " required></textarea><span>Your message</span></label>
+      <button class="btn btn-main" type="submit">Send message</button>
+      <p class="note" id="note" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
 
-            <div class="people-grid">
-                <article class="person-card">
-                    <div class="person-avatar" aria-label="Profile image of Stavan Rajkamal Pathare">
-                        <span class="person-avatar-fallback" aria-hidden="true">SP</span>
-                        <img src="assets/team/stavan-pathare.jpg" alt="Stavan Rajkamal Pathare" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('image-unavailable');">
-                    </div>
-                    <div class="person-content">
-                        <h3>Stavan Rajkamal Pathare</h3>
-                        <p class="person-role">Founder &amp; Full Stack Developer</p>
-                        <p class="person-description">Founder of Stavan Labs, focused on building modern web applications, AI-powered platforms, and practical digital products.</p>
-                        <div class="tech-tags" aria-label="Technologies">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                            <span>React</span>
-                            <span>Node.js</span>
-                            <span>Express</span>
-                            <span>MongoDB</span>
-                        </div>
-                        <div class="person-links">
-                            <a href="https://galaxyprofile.netlify.app" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>Portfolio</span>
-                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://github.com/stavanpathare" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>GitHub</span>
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://linkedin.com/in/stavanpathare" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>LinkedIn</span>
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                <article class="person-card">
-                    <div class="person-avatar" aria-label="Profile image of Om Hanumant Bhore">
-                        <span class="person-avatar-fallback" aria-hidden="true">OB</span>
-                        <img src="assets/team/om-bhore.jpg" alt="Om Hanumant Bhore" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('image-unavailable');">
-                    </div>
-                    <div class="person-content">
-                        <h3>Om Hanumant Bhore</h3>
-                        <p class="person-role">Collaborator &amp; Frontend Developer</p>
-                        <p class="person-description">Frontend developer with expertise in HTML and modern JavaScript frameworks.</p>
-                        <div class="tech-tags" aria-label="Technologies">
-                            <span>HTML</span>
-                            <span>CSS</span>
-                            <span>JavaScript</span>
-                        </div>
-                        <div class="person-links">
-                            <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>Portfolio</span>
-                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://github.com/OmBore001-commits" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>GitHub</span>
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://linkedin.com/in/om-bhore-72977b348" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>LinkedIn</span>
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-                <article class="person-card">
-                    <div class="person-avatar" aria-label="Profile image of Tejas Sanjay Tanoje">
-                        <span class="person-avatar-fallback" aria-hidden="true">TT</span>
-                        <img src="assets/team/tejas-tanoje.jpg" alt="Tejas Sanjay Tanoje" loading="lazy" onerror="this.style.display='none'; this.parentElement.classList.add('image-unavailable');">
-                    </div>
-                    <div class="person-content">
-                        <h3>Tejas Sanjay Tanoje</h3>
-                        <p class="person-role">Collaborator &amp; UI/UX Developer</p>
-                        <p class="person-description">Designer and developer with a passion for creating intuitive and engaging user experiences.</p>
-                        <div class="tech-tags" aria-label="Technologies">
-                            <span>CSS</span>
-                            <span>UI</span>
-                            <span>UX</span>
-                        </div>
-                        <div class="person-links">
-                            <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>Portfolio</span>
-                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://github.com/tejastanoje" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>GitHub</span>
-                                <i class="fab fa-github" aria-hidden="true"></i>
-                            </a>
-                            <a href="#" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
-                                <span>LinkedIn</span>
-                                <i class="fab fa-linkedin" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><a class="brand" href="#home"><img src="Assets/logo.png" alt="" width="30" height="30"><span>Stavan Labs</span></a><p>Building modern web applications.</p><p>© <span id="yr">2026</span> Stavan Labs. All rights reserved.</p></div>
+    <div class="soc"><a href="https://github.com/stavanlabs" aria-label="GitHub"><i class="fab fa-github"></i></a><a href="https://www.linkedin.com/company/stavan-labs/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://www.youtube.com/@stavanlabs" aria-label="YouTube"><i class="fab fa-youtube"></i></a><a href="mailto:stavanlabs@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a></div>
+  </div>
+</footer>
 
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container contact-content">
-            <div class="contact-left">
-                <h2>Let's build something amazing together.</h2>
-                <p>Have a project in mind? Let's discuss how I can help bring your ideas to life.</p>
-                
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <a href="mailto:stavanlabs@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-                        <div>
-                            <h4>Email</h4>
-                            <p>stavanlabs@gmail.com</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <a href="http://github.com/stavanlabs" target="_blank"><i class="fab fa-github"></i></a>
-                        <div>
-                            <h4>GitHub</h4>
-                            <p>github.com/stavanlabs</p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <a href="https://www.linkedin.com/company/stavan-labs/" target="_blank"><i class="fab fa-linkedin"></i></a>
-                        <div>
-                            <h4>LinkedIn</h4>
-                            <p>linkedin.com/company/stavan-labs</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="contact-right">
-                <form class="contact-form glass-card" id="contactForm">
-                    <div class="form-group">
-                        <input type="text" placeholder="Your Name" required>
-                        <div class="form-border"></div>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="Your Email" required>
-                        <div class="form-border"></div>
-                    </div>
-                    <div class="form-group">
-                        <textarea placeholder="Your Message" rows="5" required></textarea>
-                        <div class="form-border"></div>
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                        <span>Send Message</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <button class="x" id="closeModal" aria-label="Close"><span></span><span></span></button>
+    <h3 id="mt">Our story</h3>
+    <p>Stavan Labs is an independent software studio founded by Stavan Pathare, a full stack developer and computer science student. We build web applications that are fast, clear and useful, from productivity tools to AI-powered products.</p>
+    <p>Working mainly with the MERN stack and modern hosting platforms, our aim is simple: take a good idea and ship it as something people can actually use.</p>
+    <ul><li><b>Clean design</b> Interfaces that are easy to understand.</li><li><b>Scalable foundations</b> Code that grows with the product.</li><li><b>Practical solutions</b> Tools built around real problems.</li></ul>
+  </div>
+</div>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container footer-content">
-            <div class="footer-left">
-                <div class="footer-logo">
-                    <img src="Assets/logo.png" alt="Stavan Labs Logo" class="logo-image">
-                    <span>Stavan Labs</span>
-                </div>
-                <p class="footer-tagline">Building modern web applications.</p>
-                <p>© 2026 Stavan Labs. All rights reserved.</p>
-            </div>
-            
-            <div class="footer-right">
-                <div class="social-icons">
-                    <a href="https://github.com/stavanlabs" class="social-icon" title="GitHub" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://www.linkedin.com/company/stavan-labs/" class="social-icon" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://galaxyprofile.netlify.app" class="social-icon" title="Portfolio" target="_blank"><i class="fas fa-user"></i></a>
-                    <a href="mailto:stavanlabs@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
-                    <a href="https://www.youtube.com/@stavanlabs" class="social-icon" title="YouTube" target="_blank"><i class="fas fa-video"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="script.js"></script>
-    <script type="application/ld+json">
-        {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Stavan Labs",
-        "url": "https://stavanlabs.is-a.dev",
-        "logo": "https://stavanlabs.is-a.dev/assets/logo.png",
-        "founder": {
-            "@type": "Person",
-            "name": "Stavan Pathare"
-        },
-        "sameAs": [
-            "https://github.com/stavanlabs"
-        ]
-        }
-</script>
+<script src="script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Stavan Labs","url":"https://stavanlabs.is-a.dev","logo":"https://stavanlabs.is-a.dev/Assets/logo.png","founder":{"@type":"Person","name":"Stavan Pathare"},"sameAs":["https://github.com/stavanlabs","https://www.linkedin.com/company/stavan-labs/"]}</script>
 </body>
 </html>
