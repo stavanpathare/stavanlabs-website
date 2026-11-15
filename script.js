@@ -175,18 +175,33 @@
     if (e.key === 'Tab' && modal.classList.contains('open')) { e.preventDefault(); closeBtn.focus(); }
   });
 
-  // ---- Contact form: opens the visitor's email app with the message filled in
+  // ---- Contact form: submits the message to Web3Forms
   const form = $('#form'), note = $('#note');
   const say = (msg) => { note.textContent = msg; note.classList.add('show'); };
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
-    const d = new FormData(form);
-    const body = `${d.get('msg')}\n\nFrom: ${d.get('name')} (${d.get('email')})`;
-    location.href = `mailto:stavanlabs@gmail.com?subject=${encodeURIComponent('Project enquiry from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
-    say('Thanks! Your email app should open with the message ready to send.');
-    form.reset();
-    setTimeout(() => note.classList.remove('show'), 6000);
+    const submitButton = $('button[type="submit"]', form);
+    submitButton.disabled = true;
+    say('Sending your message...');
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        say(typeof result.message === 'string' ? result.message : 'Your message could not be sent. Please try again.');
+        return;
+      }
+      say('Thanks! Your message has been sent.');
+      form.reset();
+    } catch {
+      say('Unable to send your message. Check your connection and try again.');
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   $('#yr').textContent = new Date().getFullYear();

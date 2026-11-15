@@ -148,13 +148,39 @@
         <li><a href="https://www.linkedin.com/company/stavan-labs/" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i>linkedin.com/company/stavan-labs</a></li>
       </ul>
     </div>
-    <form id="form" data-reveal="right" novalidate>
-      <label class="f"><input name="name" placeholder=" " required autocomplete="name"><span>Your name</span></label>
-      <label class="f"><input name="email" type="email" placeholder=" " required autocomplete="email"><span>Your email</span></label>
-      <label class="f"><textarea name="msg" rows="4" placeholder=" " required></textarea><span>Your message</span></label>
-      <button class="btn btn-main" type="submit">Send message</button>
-      <p class="note" id="note" role="status"></p>
-    </form>
+    
+<form id="form" data-reveal="right" novalidate
+      action="https://api.web3forms.com/submit" method="POST">
+
+  <input type="hidden" name="access_key"
+         value="9b5072e0-1766-4723-ab4f-a162c2382a50">
+
+  <label class="f">
+    <input type="text" name="name" placeholder=" "
+           required autocomplete="name">
+    <span>Your name</span>
+  </label>
+
+  <label class="f">
+    <input type="email" name="email" placeholder=" "
+           required autocomplete="email">
+    <span>Your email</span>
+  </label>
+
+  <label class="f">
+    <textarea name="message" rows="4" placeholder=" "
+              required></textarea>
+    <span>Your message</span>
+  </label>
+
+  <button class="btn btn-main" type="submit">
+    Send message
+  </button>
+
+  <p class="note" id="note" role="status"></p>
+
+</form>
+
   </div>
 </section>
 </main>
