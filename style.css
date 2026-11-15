@@ -1,7 +1,7 @@
 :root{--bg:#E9EDF0;--surf:#F6F8F9;--surf2:#DCE3E8;--ink:#14181F;--mute:#566170;--line:rgba(20,24,31,.13);--acc:#2547D0;--deep:#172F8C;--on:#fff;--sh:rgba(24,36,60,.22);--ease:cubic-bezier(.2,.8,.2,1);--r:22px}
 @media(prefers-color-scheme:dark){:root{--bg:#121820;--surf:#19212B;--surf2:#222D39;--ink:#E8EDF2;--mute:#93A1B1;--line:rgba(232,237,242,.13);--acc:#7C98FF;--deep:#4A63C9;--on:#0E1420;--sh:rgba(0,0,0,.5)}}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
 body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Hanken Grotesk",system-ui,sans-serif;overflow-x:hidden}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.08}
 h2{font-size:clamp(2rem,4.2vw,3.2rem);max-width:18ch;margin-bottom:1rem}
