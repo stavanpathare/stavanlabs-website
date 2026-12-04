@@ -115,22 +115,25 @@
     <h2 data-reveal>The people behind Stavan Labs</h2>
     <p class="lead" data-reveal>The collaborators we build, test and launch ideas with.</p>
     <div class="people" data-stagger>
-      <article class="person" data-reveal="tilt" data-tilt>
+      <article class="person" data-reveal="tilt" data-tilt data-member="stavan-rajkamal-pathare">
         <div class="avatar">SP<img src="Assets/Team/stavan-pathare.jpg" alt="Stavan Rajkamal Pathare" loading="lazy"></div>
         <h3>Stavan Rajkamal Pathare</h3><p class="role">Founder and full stack developer</p>
         <p>Builds modern web applications, AI-powered platforms and practical digital products.</p>
+        <button class="more" type="button" aria-haspopup="dialog">View profile</button>
         <div class="lnk"><a href="https://galaxyprofile.netlify.app" target="_blank" rel="noopener">Portfolio</a><a href="https://github.com/stavanpathare" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/stavanpathare" target="_blank" rel="noopener">LinkedIn</a></div>
       </article>
-      <article class="person" data-reveal="tilt" data-tilt>
+      <article class="person" data-reveal="tilt" data-tilt data-member="om-hanumant-bhore">
         <div class="avatar">OB<img src="Assets/Team/om-bhore.jpg" alt="Om Hanumant Bhore" loading="lazy"></div>
         <h3>Om Hanumant Bhore</h3><p class="role">Frontend developer</p>
         <p>Frontend developer skilled in HTML, CSS and modern JavaScript.</p>
+        <button class="more" type="button" aria-haspopup="dialog">View profile</button>
         <div class="lnk"><a href="https://github.com/OmBore001-commits" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/om-bhore-72977b348" target="_blank" rel="noopener">LinkedIn</a></div>
       </article>
-      <article class="person" data-reveal="tilt" data-tilt>
+      <article class="person" data-reveal="tilt" data-tilt data-member="tejas-sanjay-tanoje">
         <div class="avatar">TT</div>
         <h3>Tejas Sanjay Tanoje</h3><p class="role">UI/UX developer</p>
         <p>Designs and builds interfaces that feel intuitive and engaging.</p>
+        <button class="more" type="button" aria-haspopup="dialog">View profile</button>
         <div class="lnk"><a href="https://github.com/tejastanoje" target="_blank" rel="noopener">GitHub</a></div>
       </article>
     </div>
@@ -199,6 +202,18 @@
     <p>Stavan Labs is an independent software studio founded by Stavan Pathare, a full stack developer and computer science student. We build web applications that are fast, clear and useful, from productivity tools to AI-powered products.</p>
     <p>Working mainly with the MERN stack and modern hosting platforms, our aim is simple: take a good idea and ship it as something people can actually use.</p>
     <ul><li><b>Clean design</b> Interfaces that are easy to understand.</li><li><b>Scalable foundations</b> Code that grows with the product.</li><li><b>Practical solutions</b> Tools built around real problems.</li></ul>
+  </div>
+</div>
+
+<div class="gmodal" id="member" aria-hidden="true">
+  <div class="gscrim"></div>
+  <div class="gdialog" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <button class="x" id="closeMember" type="button" aria-label="Close"><span></span><span></span></button>
+    <div class="ghead"><div class="avatar" id="mAvatar"></div><div><h3 id="mName"></h3><p class="role" id="mRole"></p></div></div>
+    <p class="gbio" id="mBio"></p>
+    <h4>Projects worked on</h4>
+    <div class="gproj" id="mProjects"></div>
+    <div class="glinks" id="mLinks"></div>
   </div>
 </div>
 

@@ -146,6 +146,32 @@ form{display:grid;gap:18px;padding:30px;border-radius:28px;background:var(--surf
 .x{position:absolute;top:18px;right:18px;width:40px;height:40px;border:0;border-radius:50%;background:var(--surf2);cursor:pointer;transition:transform .5s var(--ease)}
 .x:hover{transform:rotate(90deg)}
 .x span{position:absolute;left:12px;right:12px;top:19px;height:2px;background:var(--ink);transform:rotate(45deg)}.x span+span{transform:rotate(-45deg)}
+
+/* team profile: glass modal */
+.person{cursor:pointer}
+.more{align-self:flex-start;margin-top:4px;padding:0;border:0;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;color:var(--acc);font:600 .95rem "Hanken Grotesk",sans-serif;cursor:pointer;transition:background-size .4s var(--ease)}
+.more:hover,.person:hover .more{background-size:100% 2px}
+.gmodal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility 0s .5s}
+.gmodal.open{opacity:1;visibility:visible;transition:opacity .45s var(--ease),visibility 0s}
+.gscrim{position:absolute;inset:0;z-index:0;background:rgba(10,14,20,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.gmodal:before,.gmodal:after{content:"";position:absolute;z-index:1;width:min(48vw,440px);aspect-ratio:1;border-radius:50%;filter:blur(70px);opacity:.6;pointer-events:none}
+.gmodal:before{background:var(--acc);top:8%;left:14%}
+.gmodal:after{background:#2fb8a6;right:12%;bottom:6%}
+.gdialog{position:relative;z-index:2;width:min(520px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain;padding:34px;border-radius:32px;background:linear-gradient(145deg,color-mix(in srgb,var(--surf) 72%,transparent),color-mix(in srgb,var(--surf) 42%,transparent));backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);border:1px solid rgba(255,255,255,.55);box-shadow:0 40px 80px -30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);transform:translateY(40px) scale(.94);transition:transform .7s var(--ease)}
+.gmodal.open .gdialog{transform:none}
+@media(prefers-color-scheme:dark){.gdialog{border-color:rgba(255,255,255,.16);box-shadow:0 40px 80px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.14)}}
+.ghead{display:flex;align-items:center;gap:20px;padding-right:44px}
+.gdialog .avatar{width:96px;height:96px;border-radius:30px;font-size:1.6rem}
+.gdialog h3{font-size:1.7rem;margin-bottom:6px}
+.gdialog .role{color:var(--acc);font-weight:600}
+.gbio{margin:24px 0;color:var(--mute)}
+.gdialog h4{font:600 1rem "Bricolage Grotesque",sans-serif;margin-bottom:12px}
+.gproj,.glinks{display:flex;flex-wrap:wrap;gap:10px}
+.gproj a,.glinks a{display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:.95rem;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);transition:transform .4s var(--ease),background .3s,color .3s}
+.gproj a:hover,.glinks a:hover{transform:translateY(-3px);background:var(--acc);color:var(--on)}
+.glinks{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.glinks a{border-radius:14px;font-weight:600}
+@media(max-width:520px){.gdialog{padding:26px}.ghead{flex-direction:column;align-items:flex-start;padding-right:0;padding-top:34px}}
 /* reveal */
 .js [data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .js [data-reveal=left]{transform:translateX(-60px)}.js [data-reveal=right]{transform:translateX(60px)}

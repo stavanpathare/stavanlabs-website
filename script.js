@@ -175,6 +175,126 @@
     if (e.key === 'Tab' && modal.classList.contains('open')) { e.preventDefault(); closeBtn.focus(); }
   });
 
+  // ---- Team profiles: glass modal with shareable links (#team/om-hanumant-bhore)
+  const DEMOS = {
+    'Nextralis': 'https://nextralis.netlify.app/',
+    'SpentNest': 'https://spentnest.vercel.app/',
+    'UniSummarizer': 'https://unisummarizer.netlify.app/',
+    'Raja For Mens': 'https://rajaformens.netlify.app/',
+    'FoodIQ': 'https://foodiq.netlify.app/',
+    'CollegeFind': 'https://collegefind.netlify.app/'
+  };
+  // Edit this object to change profile content. Keys are the URL slugs.
+  const MEMBERS = {
+    'stavan-rajkamal-pathare': {
+      name: 'Stavan Rajkamal Pathare', initials: 'SP', photo: 'Assets/Team/stavan-pathare.jpg',
+      role: 'Founder and full stack developer', aliases: ['stavan', 'stavan-pathare'],
+      bio: 'Stavan founded Stavan Labs and leads its engineering. He is a full stack developer and computer science student who builds modern web applications and AI-powered products, with a focus on clean code and interfaces that are easy to use.',
+      projects: ['Nextralis', 'SpentNest', 'UniSummarizer', 'Raja For Mens', 'FoodIQ', 'CollegeFind'],
+      links: { github: 'https://github.com/stavanpathare', linkedin: 'https://linkedin.com/in/stavanpathare', portfolio: 'https://galaxyprofile.netlify.app' }
+    },
+    'om-hanumant-bhore': {
+      name: 'Om Hanumant Bhore', initials: 'OB', photo: 'Assets/Team/om-bhore.jpg',
+      role: 'Frontend developer', aliases: ['om', 'om-bhore'],
+      bio: 'Om is a frontend developer who builds responsive interfaces with HTML, CSS and modern JavaScript. He turns designs into fast, polished pages that work well on every screen.',
+      projects: [],
+      links: { github: 'https://github.com/OmBore001-commits', linkedin: 'https://linkedin.com/in/om-bhore-72977b348' }
+    },
+    'tejas-sanjay-tanoje': {
+      name: 'Tejas Sanjay Tanoje', initials: 'TT', photo: '',
+      role: 'UI/UX developer', aliases: ['tejas', 'tejas-tanoje'],
+      bio: 'Tejas is a UI/UX developer who designs and builds interfaces that feel intuitive and engaging. He shapes how our products look, flow and respond to the people using them.',
+      projects: [],
+      links: { github: 'https://github.com/tejastanoje' }
+    }
+  };
+  const LOOKUP = {};
+  Object.entries(MEMBERS).forEach(([slug, m]) => [slug, ...m.aliases].forEach(k => LOOKUP[k] = slug));
+  const ICONS = { github: ['fab fa-github', 'GitHub'], linkedin: ['fab fa-linkedin', 'LinkedIn'], portfolio: ['fas fa-globe', 'Portfolio'] };
+
+  const mm = $('#member'), closeMem = $('#closeMember');
+  const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const slugFromHash = () => {
+    let raw = location.hash.slice(1);
+    try { raw = decodeURIComponent(raw); } catch {}
+    return raw.toLowerCase().split(/[#/?&=]+/).map(p => LOOKUP[p]).find(Boolean) || null;
+  };
+  let opener = null, pushed = false, current = null;
+
+  const render = (slug) => {
+    const m = MEMBERS[slug];
+    const av = $('#mAvatar'); av.replaceChildren(document.createTextNode(m.initials));
+    if (m.photo) {
+      const img = new Image(); img.alt = m.name; img.src = m.photo;
+      img.onerror = () => img.remove();
+      av.append(img);
+    }
+    $('#mName').textContent = m.name;
+    $('#mRole').textContent = m.role;
+    $('#mBio').textContent = m.bio;
+    $('#mProjects').replaceChildren(...m.projects.map(p => {
+      const a = mk('a', '', p); a.href = DEMOS[p]; a.target = '_blank'; a.rel = 'noopener'; return a;
+    }));
+    $('#mLinks').replaceChildren(...Object.entries(m.links).map(([k, url]) => {
+      const a = mk('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+      a.append(mk('i', ICONS[k][0]), document.createTextNode(ICONS[k][1]));
+      return a;
+    }));
+    $('.gdialog', mm).scrollTop = 0;
+  };
+  const showMember = (slug) => {
+    if (current !== slug) render(slug);
+    current = slug;
+    mm.classList.add('open');
+    mm.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    closeMem.focus({ preventScroll: true });
+  };
+  const hideMember = () => {
+    if (!mm.classList.contains('open')) return;
+    mm.classList.remove('open');
+    mm.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (opener) opener.focus({ preventScroll: true });
+  };
+  const openMember = (slug, from) => {
+    opener = from;
+    if (slugFromHash() !== slug) { history.pushState(null, '', '#team/' + slug); pushed = true; }
+    showMember(slug);
+  };
+  const closeMember = () => {
+    if (!mm.classList.contains('open')) return;
+    if (pushed) { pushed = false; history.back(); }       // popstate hides it
+    else { history.replaceState(null, '', '#team'); hideMember(); }
+  };
+  const route = () => {
+    const s = slugFromHash();
+    if (s) { $('#team').scrollIntoView({ behavior: 'instant' }); showMember(s); }
+    else hideMember();
+  };
+
+  $$('.person[data-member]').forEach(c => {
+    c.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      openMember(c.dataset.member, $('.more', c));
+    });
+  });
+  closeMem.addEventListener('click', closeMember);
+  mm.addEventListener('click', e => { if (e.target === mm || e.target.classList.contains('gscrim')) closeMember(); });
+  addEventListener('keydown', e => {
+    if (!mm.classList.contains('open')) return;
+    if (e.key === 'Escape') closeMember();
+    if (e.key === 'Tab') {
+      const f = $$('a[href], button', mm);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  addEventListener('popstate', route);
+  addEventListener('hashchange', route);
+  if (slugFromHash()) route();
+
   // ---- Contact form: submits the message to Web3Forms
   const form = $('#form'), note = $('#note');
   const say = (msg) => { note.textContent = msg; note.classList.add('show'); };
