@@ -182,7 +182,8 @@
     'UniSummarizer': 'https://unisummarizer.netlify.app/',
     'Raja For Mens': 'https://rajaformens.netlify.app/',
     'FoodIQ': 'https://foodiq.netlify.app/',
-    'CollegeFind': 'https://collegefind.netlify.app/'
+    'CollegeFind': 'https://collegefind.netlify.app/',
+    'StavanLabs': 'https://stavanlabs.is-a.dev/'
   };
   // Edit this object to change profile content. Keys are the URL slugs.
   const MEMBERS = {
@@ -190,14 +191,14 @@
       name: 'Stavan Rajkamal Pathare', initials: 'SP', photo: 'Assets/Team/stavan-pathare.jpg',
       role: 'Founder and full stack developer', aliases: ['stavan', 'stavan-pathare'],
       bio: 'Stavan founded Stavan Labs and leads its engineering. He is a full stack developer and computer science student who builds modern web applications and AI-powered products, with a focus on clean code and interfaces that are easy to use.',
-      projects: ['Nextralis', 'SpentNest', 'UniSummarizer', 'Raja For Mens', 'FoodIQ', 'CollegeFind'],
+      projects: ['Nextralis', 'SpentNest', 'UniSummarizer', 'Raja For Mens', 'FoodIQ', 'CollegeFind', 'StavanLabs'],
       links: { github: 'https://github.com/stavanpathare', linkedin: 'https://linkedin.com/in/stavanpathare', portfolio: 'https://galaxyprofile.netlify.app' }
     },
     'om-hanumant-bhore': {
       name: 'Om Hanumant Bhore', initials: 'OB', photo: 'Assets/Team/om-bhore.jpg',
       role: 'Frontend developer', aliases: ['om', 'om-bhore'],
       bio: 'Om is a frontend developer who builds responsive interfaces with HTML, CSS and modern JavaScript. He turns designs into fast, polished pages that work well on every screen.',
-      projects: [],
+      projects: ['StavanLabs'],
       links: { github: 'https://github.com/OmBore001-commits', linkedin: 'https://linkedin.com/in/om-bhore-72977b348' }
     },
     'tejas-sanjay-tanoje': {
