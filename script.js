@@ -177,6 +177,7 @@
 
   // ---- Team profiles: glass modal with shareable links (#team/om-hanumant-bhore)
   const DEMOS = {
+    'Stavan Cafe': 'https://stavancafe.netlify.app/customer/signup.html',
     'Nextralis': 'https://nextralis.netlify.app/',
     'SpentNest': 'https://spentnest.vercel.app/',
     'UniSummarizer': 'https://unisummarizer.netlify.app/',
@@ -191,7 +192,7 @@
       name: 'Stavan Rajkamal Pathare', initials: 'SP', photo: 'Assets/Team/stavan-pathare.jpg',
       role: 'Founder and full stack developer', aliases: ['stavan', 'stavan-pathare'],
       bio: 'Stavan founded Stavan Labs and leads its engineering. He is a full stack developer and computer science student who builds modern web applications and AI-powered products, with a focus on clean code and interfaces that are easy to use.',
-      projects: ['Nextralis', 'SpentNest', 'UniSummarizer', 'Raja For Mens', 'FoodIQ', 'CollegeFind', 'StavanLabs'],
+      projects: ['Stavan Cafe', 'Nextralis', 'SpentNest', 'UniSummarizer', 'Raja For Mens', 'FoodIQ', 'CollegeFind', 'StavanLabs'],
       links: { github: 'https://github.com/stavanpathare', linkedin: 'https://linkedin.com/in/stavanpathare', portfolio: 'https://galaxyprofile.netlify.app' }
     },
     'om-hanumant-bhore': {
